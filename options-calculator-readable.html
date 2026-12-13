@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OTA | Options Risk & Reward Calculator</title>
+
+  <!-- Tab icon: a small PNG image stored inline as base64 text,
+       so the page needs no separate image file. -->
+  <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+
+  <style>
+    /* =========================================================
+       PAGE BASICS
+       ========================================================= */
+
+    /* Make width/height include padding and borders (easier sizing). */
+    * {
+      box-sizing: border-box;
+    }
+
+    /* Dark page background; centers the card on screen. */
+    body {
+      margin: 0;
+      background: #0c1220;
+      color: #e8edf6;
+      font: 16px system-ui, sans-serif;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    /* The main card that holds the whole calculator. */
+    main {
+      width: min(100%, 580px);
+      background: #151e2e;
+      border: 1px solid #2c394e;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 16px 60px #0004;
+    }
+
+    /* Grey, de-emphasized text. */
+    small,
+    .muted {
+      color: #a7b5c9;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin: 8px 0;
+    }
+
+    p {
+      line-height: 1.5;
+    }
+
+    /* =========================================================
+       FORM CONTROLS
+       ========================================================= */
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 22px 0 8px;
+    }
+
+    input {
+      width: 100%;
+      background: #0c1423;
+      border: 1px solid #40516b;
+      color: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 20px;
+    }
+
+    button {
+      cursor: pointer;
+      background: #202d41;
+      color: #e8edf6;
+      border: 1px solid #41516a;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    /* Highlight for the quick-pick button matching the current value. */
+    button.active {
+      background: #324e72;
+      border-color: #8cb8f5;
+    }
+
+    /* Visible outline when navigating with the keyboard. */
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid #8cb8f5;
+      outline-offset: 2px;
+    }
+
+    /* Row of quick-pick buttons (5%, 10%, ... / 1:1, 1:2, ...). */
+    .choices {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+    }
+
+    /* =========================================================
+       RESULTS
+       ========================================================= */
+
+    /* Two side-by-side result tiles. */
+    .results {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .tile {
+      border: 1px solid #39475a;
+      border-radius: 12px;
+      padding: 16px;
+      background: #101827;
+    }
+
+    /* Big number inside a tile; size scales with screen width. */
+    .tile strong {
+      display: block;
+      font-size: clamp(25px, 6vw, 36px);
+      margin: 7px 0;
+      font-variant-numeric: tabular-nums; /* digits line up evenly */
+      overflow-wrap: anywhere;
+    }
+
+    /* Red for losses, green for profits. */
+    .loss {
+      color: #ff9292;
+    }
+
+    .profit {
+      color: #72e0b2;
+    }
+
+    /* The label/value rows under the tiles. */
+    .details {
+      margin: 20px 0;
+    }
+
+    .details div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #2c394e;
+    }
+
+    .error {
+      color: #ff9292;
+    }
+
+    .foot {
+      font-size: 12px;
+      margin-bottom: 0;
+    }
+
+    /* Header row: version label on the left, Reset button on the right. */
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* "1 :" label next to the ratio input. */
+    .ratio {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ratio span {
+      font-size: 22px;
+      white-space: nowrap;
+    }
+
+    /* Tighter spacing on very small phones. */
+    @media (max-width: 380px) {
+      main {
+        padding: 16px;
+      }
+      body {
+        padding: 10px;
+      }
+      .tile {
+        padding: 10px;
+      }
+    }
+
+    /* =========================================================
+       "ACTUAL TRADE RESULTS" COLLAPSIBLE SECTION
+       ========================================================= */
+
+    details.actual {
+      border-top: 1px solid #39475a;
+      padding-top: 18px;
+      margin-top: 22px;
+    }
+
+    details.actual summary {
+      cursor: pointer;
+      font-weight: 650;
+      font-size: 19px;
+    }
+
+    details.actual .results {
+      margin-top: 18px;
+    }
+
+    .actual-note {
+      font-size: 13px;
+    }
+
+    .actual .tile strong {
+      font-size: clamp(22px, 5vw, 30px);
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+
+    <!-- ============ HEADER ============ -->
+    <div class="top">
+      <small>OTA / TRADING TOOLS · v1.2.2</small>
+      <button id="reset">Reset</button>
+    </div>
+
+    <h1>Options Risk &amp; Reward Calculator</h1>
+    <p class="muted">Calculate your exit prices and position risk.</p>
+
+    <!-- ============ INPUTS ============ -->
+
+    <!-- Price paid per share for the option (the premium). -->
+    <label for="price">Option entry price ($)</label>
+    <input id="price" type="number" min="0.01" step="0.01" value="1.00" inputmode="decimal">
+
+    <!-- How far the premium may fall before you exit, in percent. -->
+    <label for="stop">Stop-loss percentage (%)</label>
+    <input id="stop" type="number" min="0.01" max="100" step="any" value="10" inputmode="decimal">
+    <div class="choices" id="stops">
+      <button data-v="5">5%</button>
+      <button data-v="10">10%</button>
+      <button data-v="15">15%</button>
+      <button data-v="20">20%</button>
+      <button data-v="25">25%</button>
+    </div>
+
+    <!-- Reward target as a multiple of the risk (1 : X). -->
+    <label for="ratio">Risk-to-reward ratio</label>
+    <div class="ratio">
+      <span>1 :</span>
+      <input id="ratio" type="number" min="0.01" step="any" value="3" inputmode="decimal">
+    </div>
+    <div class="choices" id="ratios">
+      <button data-v="1">1:1</button>
+      <button data-v="2">1:2</button>
+      <button data-v="3">1:3</button>
+      <button data-v="4">1:4</button>
+      <button data-v="5">1:5</button>
+    </div>
+
+    <label for="contracts">Number of contracts</label>
+    <input id="contracts" type="number" min="1" step="1" value="1" inputmode="numeric">
+
+    <!-- Validation messages appear here. role="alert" makes screen readers announce them. -->
+    <div id="error" class="error" role="alert"></div>
+
+    <!-- ============ PLANNED RESULTS ============ -->
+    <!-- aria-live="polite": screen readers announce changes to these numbers. -->
+    <section aria-live="polite">
+      <div class="results">
+        <div class="tile">
+          <small>STOP LOSS (SL)</small>
+          <strong class="loss" id="sl"></strong>
+          <span class="loss" id="slpct"></span>
+        </div>
+        <div class="tile">
+          <small>TAKE PROFIT (TP)</small>
+          <strong class="profit" id="tp"></strong>
+          <span class="profit" id="tppct"></span>
+        </div>
+      </div>
+
+      <div class="details">
+        <div><span>Risk per share of premium</span><b id="risk"></b></div>
+        <div><span>Reward per share of premium</span><b id="reward"></b></div>
+        <div><span>Potential loss / contract</span><b class="loss" id="contractloss"></b></div>
+        <div><span>Potential profit / contract</span><b class="profit" id="contractprofit"></b></div>
+        <div><span>Total position cost</span><b id="cost"></b></div>
+        <div><span>Total potential loss</span><b class="loss" id="totalLoss"></b></div>
+        <div><span>Total potential profit</span><b class="profit" id="totalProfit"></b></div>
+        <div><span>Effective R:R at displayed prices</span><b id="effective"></b></div>
+      </div>
+    </section>
+
+    <!-- ============ ACTUAL TRADE RESULTS (optional, collapsible) ============ -->
+    <details class="actual" id="actual">
+      <summary>Actual Trade Results <small> (optional)</small></summary>
+
+      <p class="muted actual-note">
+        Enter your actual exit premium after closing the trade. Your original trade plan stays intact.
+      </p>
+
+      <label for="exit">Actual exit price ($)</label>
+      <input id="exit" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1.24">
+
+      <div id="actualError" class="error" role="alert"></div>
+
+      <section aria-live="polite">
+        <div class="results">
+          <div class="tile">
+            <small>REALIZED P&amp;L</small>
+            <strong id="actualPnl">—</strong>
+          </div>
+          <div class="tile">
+            <small>REALIZED RETURN</small>
+            <strong id="actualReturn">—</strong>
+          </div>
+        </div>
+
+        <div class="details">
+          <div><span>Realized R-multiple</span><b id="actualR">—</b></div>
+          <div><span>Planned profit at TP</span><b id="actualPlan">—</b></div>
+          <div><span>Difference vs. planned profit</span><b id="actualDiff">—</b></div>
+        </div>
+      </section>
+
+      <p class="muted actual-note">
+        R-multiple uses the original risk at the displayed stop price. Assumes all contracts close
+        at the entered price (or weighted-average exit price), excluding fees.
+      </p>
+    </details>
+
+    <!-- ============ DISCLAIMER ============ -->
+    <p class="muted foot">
+      For purchased calls and puts. Assumes a standard 100-share contract. Prices rounded to cents;
+      actual permitted option ticks may differ. Excludes fees, spreads and slippage. Stop orders do
+      not guarantee execution at the stop price.
+    </p>
+  </main>
+
+  <script>
+    // =========================================================
+    // HELPER FUNCTIONS
+    // =========================================================
+
+    // Shortcut: $('price') is the same as document.getElementById('price').
+    const $ = id => document.getElementById(id);
+
+    // Format a number as US dollars, e.g. 1234.5 -> "$1,234.50".
+    const money = n =>
+      n.toLocaleString('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+    // Round to the nearest cent. Number.EPSILON nudges values like 1.005
+    // so floating-point error doesn't round them the wrong way.
+    const round = n => Math.round((n + Number.EPSILON) * 100) / 100;
+
+    // Format a percentage with up to 2 decimals, dropping trailing zeros
+    // (e.g. 10 -> "10%", 12.345 -> "12.35%").
+    const pct = n => Number(n.toFixed(2)) + '%';
+
+    // IDs of every output element in the planned-results area.
+    const fields = [
+      'sl', 'tp', 'slpct', 'tppct', 'risk', 'reward',
+      'contractloss', 'contractprofit', 'cost',
+      'totalLoss', 'totalProfit', 'effective'
+    ];
+
+    // =========================================================
+    // MAIN CALCULATION: planned stop loss / take profit
+    // Runs on every input change.
+    // =========================================================
+    function calc() {
+      // Read the inputs as numbers (empty or invalid boxes give NaN).
+      const p = $('price').valueAsNumber;      // entry price per share
+      const s = $('stop').valueAsNumber;       // stop-loss percent
+      const r = $('ratio').valueAsNumber;      // reward multiple (the X in 1:X)
+      const n = $('contracts').valueAsNumber;  // number of contracts
+
+      // Highlight the quick-pick button whose value matches the input box.
+      for (const [group, v] of [['stops', s], ['ratios', r]]) {
+        document.querySelectorAll('#' + group + ' button').forEach(b => {
+          const on = +b.dataset.v === v;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', String(on)); // for screen readers
+        });
+      }
+
+      // ---- Validate inputs ----
+      // All numbers must be real, positive and in range, contracts must be
+      // a whole number >= 1, and the results must not overflow to Infinity.
+      const invalid =
+        ![p, s, r].every(Number.isFinite) ||
+        !Number.isSafeInteger(n) || n < 1 ||
+        !Number.isFinite(p * (1 + s * r / 100) * 100 * n) ||
+        p <= 0 ||
+        s <= 0 || s > 100 ||
+        r <= 0 ||
+        !Number.isFinite(p * s * r);
+
+      if (invalid) {
+        $('error').textContent =
+          'Enter a positive entry price and ratio, a stop loss above 0% and up to 100%, ' +
+          'and a positive whole number of contracts.';
+        fields.forEach(id => ($(id).textContent = '—')); // blank out every result
+        actualCalc();
+        return;
+      }
+
+      // ---- Core math ----
+      // Stop loss:   entry minus stop%.            e.g. $1.00 - 10%       = $0.90
+      // Take profit: entry plus (stop% x ratio).   e.g. $1.00 + (10% x 3) = $1.30
+      const sl = round(p - p * s / 100);
+      const tp = round(p + p * s / 100 * r);
+
+      // Actual per-share risk and reward AFTER rounding to cents.
+      const loss = p - sl;
+      const gain = tp - p;
+
+      // With very cheap options, rounding can wipe out the risk or reward entirely.
+      $('error').textContent =
+        loss <= 0 || gain <= 0
+          ? 'The selected risk or reward rounds to zero at cent precision. Adjust your inputs.'
+          : '';
+
+      // ---- Build the display text ----
+      // One contract = 100 shares, so per-share amounts are multiplied by 100,
+      // then by the number of contracts for totals.
+      const values = {
+        sl: money(sl),
+        tp: money(tp),
+        slpct: '−' + pct(loss / p * 100),
+        tppct: '+' + pct(gain / p * 100),
+        risk: money(loss),
+        reward: money(gain),
+        contractloss: '−' + money(loss * 100),
+        contractprofit: '+' + money(gain * 100),
+        cost: money(p * 100 * n),
+        totalLoss: '−' + money(loss * 100 * n),
+        totalProfit: '+' + money(gain * 100 * n),
+        // The real ratio after rounding (may differ slightly from what you typed).
+        effective: loss > 0 ? '1 : ' + Number((gain / loss).toFixed(2)) : '—'
+      };
+
+      // Write each value into its element on the page.
+      for (const id of fields) {
+        $(id).textContent = values[id];
+      }
+
+      // The "actual results" section depends on these inputs too, so refresh it.
+      actualCalc();
+    }
+
+    // =========================================================
+    // EVENT WIRING for the planned-trade inputs
+    // =========================================================
+
+    // Recalculate whenever any of the four main inputs changes.
+    for (const id of ['price', 'stop', 'ratio', 'contracts']) {
+      $(id).addEventListener('input', calc);
+    }
+
+    // Quick-pick buttons: copy the button's value into its input, then recalculate.
+    for (const [group, id] of [['stops', 'stop'], ['ratios', 'ratio']]) {
+      document.querySelectorAll('#' + group + ' button').forEach(b =>
+        b.addEventListener('click', () => {
+          $(id).value = b.dataset.v;
+          calc();
+        })
+      );
+    }
+
+    // Reset: restore every default, clear the exit price, collapse the actual section.
+    $('reset').addEventListener('click', () => {
+      $('price').value = '1.00';
+      $('stop').value = '10';
+      $('ratio').value = '3';
+      $('contracts').value = '1';
+      $('exit').value = '';
+      $('actual').open = false;
+      calc();
+    });
+
+    // =========================================================
+    // ACTUAL TRADE RESULTS
+    // Compares a real exit price against the original plan.
+    // =========================================================
+    function actualCalc() {
+      const ids = ['actualPnl', 'actualReturn', 'actualR', 'actualPlan', 'actualDiff'];
+
+      // Start from a blank state: dashes, no red/green coloring, no error.
+      for (const id of ids) {
+        $(id).textContent = '—';
+        $(id).classList.remove('profit', 'loss');
+      }
+      $('actualError').textContent = '';
+
+      const p = $('price').valueAsNumber;
+      const s = $('stop').valueAsNumber;
+      const r = $('ratio').valueAsNumber;
+      const n = $('contracts').valueAsNumber;
+      const e = $('exit').valueAsNumber; // actual exit price
+
+      // If the plan inputs are invalid, leave everything as dashes.
+      if (
+        ![p, s, r].every(Number.isFinite) ||
+        p <= 0 || s <= 0 || s > 100 || r <= 0 ||
+        !Number.isSafeInteger(n) || n < 1 ||
+        !Number.isFinite(p * (1 + s * r / 100) * 100 * n)
+      ) {
+        return;
+      }
+
+      // Recompute the plan the same way calc() does:
+      //   risk    = per-share loss at the rounded stop price
+      //   planned = total dollar profit if take-profit is hit
+      const risk = p - round(p - p * s / 100);
+      const planned = round((round(p + p * s / 100 * r) - p) * 100 * n);
+
+      // Planned profit is shown even before an exit price is entered.
+      $('actualPlan').textContent = money(planned);
+
+      // Reject garbage or negative exit prices.
+      if (
+        $('exit').validity.badInput ||
+        ($('exit').value !== '' &&
+          (!Number.isFinite(e) || e < 0 || !Number.isFinite((e - p) * 100 * n)))
+      ) {
+        $('actualError').textContent = 'Enter a valid nonnegative exit price.';
+        return;
+      }
+
+      // No exit price entered yet: nothing more to show.
+      if ($('exit').value === '') return;
+
+      // ---- Realized results ----
+      const pnl = round((e - p) * 100 * n);            // dollar profit/loss
+      const ret = (e - p) / p * 100;                   // percent return on premium
+      const rm = risk > 1e-10 ? (e - p) / risk : null; // R-multiple (null if risk is ~0)
+      const diff = round(pnl - planned);               // vs. hitting take-profit
+
+      // Add a + or − sign in front of a formatted number.
+      const signed = (v, format) =>
+        (v > 0 ? '+' : v < 0 ? '−' : '') + format(Math.abs(v));
+
+      // Write a signed value and color it green (positive) or red (negative).
+      const show = (id, v, format) => {
+        $(id).textContent = signed(v, format);
+        if (v !== 0) $(id).classList.add(v > 0 ? 'profit' : 'loss');
+      };
+
+      show('actualPnl', pnl, money);
+      show('actualReturn', ret, v => v.toFixed(2) + '%');
+      if (rm !== null) show('actualR', rm, v => v.toFixed(2) + 'R');
+      show('actualDiff', diff, money);
+    }
+
+    // Recompute actual results when the exit price changes.
+    $('exit').addEventListener('input', actualCalc);
+
+    // Run once on page load so the default values show results immediately.
+    calc();
+  </script>
+</body>
+</html>
